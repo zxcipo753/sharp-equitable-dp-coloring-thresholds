@@ -1,0 +1,23 @@
+{
+  "title": "Sharp Equitable DP-Coloring Thresholds",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"},
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"}
+  ],
+  "description": "<p>For graphs of maximum degree at most D, the equitable and strongly equitable DP-coloring thresholds both equal 2D + 1 for 0 ≤ D ≤ 3. In particular, both thresholds are seven for subcubic graphs. For every k ≥ 2D + 1 in this range, a partition into blocks of size k and a possible smaller block can be chosen before the cover so that every k-cover admits a DP-coloring injective on each block.</p><p>For all D ≥ 1 and k ≥ 30D, the conclusion holds for every prescribed partition into blocks of size at most k. Thus every n-cover of a graph of order n and maximum degree Δ admits an injective DP-coloring when Δ ≤ 3 and n &gt; 2Δ, or when n ≥ 30Δ.</p><p>For D ≥ 4 and 2D + 1 ≤ k ≤ D(D − 1)/2 + 3, there are D-regular graphs in which every k-set admits a plain k-cover and a balanced exterior coloring that cannot be extended injectively over the set. For k = 2, a criterion on the component orders of a forest characterizes strong equitable DP-colorability for both plain and arbitrary covers.</p>",
+  "keywords": [
+    "DP-coloring",
+    "correspondence coloring",
+    "equitable coloring",
+    "strongly equitable coloring",
+    "subcubic graphs",
+    "05C15"
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng"
+}

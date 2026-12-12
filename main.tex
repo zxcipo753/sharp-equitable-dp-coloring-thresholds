@@ -1,0 +1,1126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.32in,textheight=8.94in,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,array,enumitem,fancyhdr,xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{RGB}{25,54,82}
+\definecolor{pine}{RGB}{12,91,84}
+\usepackage[colorlinks,linkcolor=ink,citecolor=pine,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Sharp Equitable DP-Coloring Thresholds},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Equitable and strongly equitable correspondence coloring},
+  pdfkeywords={DP-coloring, equitable coloring, correspondence coloring, subcubic graphs, 05C15}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\gse}{g_{\mathrm{se}}}
+\newcommand{\setm}{\smallsetminus}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\prism}{\mathrm{Prism}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textup{doi:}\nolinkurl{#1}}}
+\setlist[enumerate]{leftmargin=*,itemsep=.22em,topsep=.35em,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Peiwei Wu and Qian Peng}
+\fancyhead[R]{\footnotesize\scshape Sharp Equitable DP-Coloring Thresholds}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\emergencystretch=1.4em
+\clubpenalty=10000
+\widowpenalty=10000
+\allowdisplaybreaks[1]
+
+\title{\bfseries Sharp Equitable DP-Coloring Thresholds}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the equitable and strongly equitable DP-coloring
+thresholds through maximum degree three. Both equal \(2D+1\) for
+graphs of maximum degree at most \(D\le3\). In particular,
+\(g(3)=\gse(3)=7\), answering a question of Kierstead, Kostochka
+and Xiang. For every \(k\ge2D+1\) in this range, we partition the
+vertices into blocks of size \(k\) and a possible smaller block so
+that every \(k\)-cover admits a coloring injective on each block.
+The proof reduces extension to a finite calculation on at most seven
+vertices. At \(k=2D+1\) we show that extension from every exterior
+coloring fails in general for each \(D\ge4\). For arbitrary \(D\ge1\),
+we prove that \(k\ge30D\) suffices for injectivity on the blocks of
+any prescribed partition into sets of size at most \(k\), improving
+the bound \(50D\). Finally, we characterize strong equitable
+DP-colorability for two-element lists by the component orders of a
+forest and show that every failure admits a common-palette witness.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Give each vertex of \(K_4\) the same six colors and split them into
+three pairs. On every edge forbid the two ends to take partners.
+Coloring all vertices alike is legal. Coloring them distinctly is
+impossible, since at most one member of each pair can occur. With six
+colors and four vertices, equity requires distinct colors. Does adding
+one choice at each vertex suffice, even on an arbitrary subcubic graph
+with different lists and different pairings on its edges?
+
+This is the degree-three question of Kierstead, Kostochka and
+Xiang~\cite[\S6, item~2]{KKX}. We answer it affirmatively. The key
+point is to find seven vertices that can still be colored distinctly
+after their neighbors outside the set have been colored. Even a tree
+on seven vertices can be a poor choice.
+
+\subsection{Covers and quotas}
+
+All graphs are finite and simple. A \(k\)-\emph{cover} of \(G\) assigns
+a set \(L(v)\) of \(k\) color names to each vertex \(v\) and a matching
+between the local copies of \(L(u)\) and \(L(v)\) to each edge \(uv\).
+The matchings may be partial or empty. A \emph{DP-coloring} of the
+cover chooses \(f(v)\in L(v)\) so that no edge receives a matched pair.
+This is correspondence coloring in the sense of Dvo\v r\'ak and
+Postle~\cite{DP}. A cover is \emph{plain} if all lists are identical.
+In particular, the matchings of a plain cover may vary from edge to edge.
+
+For \(n=|V(G)|\ge1\) and \(k\ge1\) write
+\begin{equation}\label{eq:quota}
+             n=(s-1)k+t,\qquad 1\le t\le k .
+\end{equation}
+The \emph{load} of a name is the number of vertices receiving it.
+Following~\cite{KKX}, a coloring is \emph{equitable} if every load is
+at most \(s=\lceil n/k\rceil\). It is \emph{strongly equitable} if,
+in addition, at most \(t\) names have load \(s\). When \(k\mid n\) the
+second condition follows by summation. For \(n\le k\) both conditions
+amount to injectivity. We allow the empty graph throughout, with its
+empty coloring and partition.
+
+If every edge matches exactly the equal names in its two lists, the
+first quota gives the equitable list coloring of Kostochka, Pelsmajer
+and West~\cite{KPW}. With a common palette as well, strong equity
+requires the \(k\) class sizes to differ by at most one. The
+Hajnal--Szemer\'edi theorem~\cite{HS} guarantees such an ordinary
+coloring for \(k>\Delta(G)\). In a DP-cover the matchings can forbid
+pairs of distinct names, as in the opening example. Moreover, a
+permutation of the names at one vertex preserves the local coloring
+problem if the incident matchings are transported with it, but may
+change every quota involving that vertex.
+
+For an integer \(D\ge0\), let \(g(D)\) be the least positive integer
+\(k_0\) such that for every \(k\ge k_0\) and every graph of maximum
+degree at most \(D\), every \(k\)-cover has an equitable DP-coloring.
+Write \(\gse(D)\) for the corresponding strong threshold.
+Kierstead, Kostochka and Xiang~\cite[Theorem~13]{KKX} proved
+\(\gse(D)\le3D^2\) for \(D\ge1\) and asked whether both thresholds
+grow linearly, noting that \(7\le g(3)\le27\). The equality
+\(g(1)=\gse(1)=3\) already follows from
+\cite[Theorem~13 and Example~4]{KKX}. Peng and Wu~\cite{PWlinear}
+proved linear growth in general and gave a direct proof at degree one.
+Their subsequent result on prescribed blocks
+\cite[Theorem~A and Corollary~1.1]{PWstrong} gives \(\gse(D)\le50D\).
+
+\subsection{Results}
+
+For \(n>0\) partition the vertices into \(s-1\) blocks of size \(k\)
+and one designated block of size \(t\). In a coloring injective on each
+block, a name of load \(s\) must occur in the designated block. There
+are at most \(t\) such names, so both quotas hold.
+
+\begin{theorem}[Sharp thresholds]\label{thm:small}
+Let \(0\le D\le3\), \(\Delta(G)\le D\) and \(k\ge2D+1\). For \(n>0\)
+there is a partition of \(V(G)\) into \(s-1\) blocks of size \(k\)
+and one of size \(t\) as in~\eqref{eq:quota}, depending only on \(G\)
+and \(k\), such that every \(k\)-cover admits a DP-coloring injective
+on each block. Consequently
+\[
+                   g(D)=\gse(D)=2D+1\qquad(0\le D\le3).
+\]
+\end{theorem}
+
+The four values in order are \(1,3,5,7\). For the lower bound in
+every positive degree, use the construction of
+\cite[Example~4]{KKX} on \(K_{D+1}\) with \(2D\) names in \(D\)
+pairs. Match every name to its partner on every edge. As in \(K_4\),
+an injection would need \(D+1\) different pairs.
+
+Choosing the blocks lets us limit the losses at the last few vertices
+of each block. For a prescribed partition we can instead choose many
+of the colors simultaneously.
+
+\begin{theorem}[Prescribed blocks]\label{thm:general}
+Let \(D\ge1\), \(\Delta(G)\le D\) and \(k\ge30D\). For every partition
+of \(V(G)\) into blocks of size at most \(k\), every \(k\)-cover has
+a DP-coloring injective on each block. In particular,
+\[
+                   2D+1\le g(D)\le\gse(D)\le30D .
+\]
+\end{theorem}
+
+Taking a single block gives the following cases of the question in
+\cite[\S6, item~3]{KKX}.
+\begin{corollary}
+Let \(G\) have order \(n\ge1\) and maximum degree \(\Delta\).
+If \(\Delta\le3\) and \(n>2\Delta\), or if \(n\ge30\Delta\), then every
+\(n\)-cover of \(G\) has an injective DP-coloring.
+\end{corollary}
+The strict inequality is necessary in general. On \(K_{D,D}\) take
+the common palette \(\mathbb Z/(2D)\) and match \(a\) on the left to
+\(a+1\) on the right on every edge~\cite[Example~5]{KKX}. An injection
+uses the whole palette, so the \(D\) names on the left would be closed
+under addition of one.
+
+\newpage
+A different question concerns a \emph{fixed} graph and list size. If
+some cover has no strongly equitable coloring, must some plain cover
+witness the same failure~\cite[\S6, item~4]{KKX}?
+Theorem~\ref{thm:binary} answers this for \(k\le2\). For \(k=2\)
+the criterion uses only the absence of cycles and the orders of the
+components. In particular the two forests with component orders
+\(3,3,1\) and \(3,3,3\) have different answers.
+
+\paragraph{Outline.}
+Sections~\ref{sec:select} and~\ref{sec:finite} prove
+Theorem~\ref{thm:small} by local extension and a finite exhaustion.
+Section~\ref{sec:barrier} identifies the limit of this method.
+Section~\ref{sec:linear} proves Theorem~\ref{thm:general} by simultaneous
+switches. Section~\ref{sec:two} treats plain covers.
+
+\section{Choosing a block that admits extension}\label{sec:select}
+
+Under a condition on exterior degrees, Kostochka, Pelsmajer and
+West~\cite[Lemma~3.1]{KPW} extend an equitable list coloring over a
+full block using distinct names, whereas in a DP-cover a single edge
+with common list \(\{0,1\}\) can block both injections by matching
+\(0\) to \(1\) and \(1\) to \(0\).
+
+Fix \(1\le D\le3\) and put \(m=2D+1\). Suppose we save \(m\)
+vertices of a block of size \(k\) until its other vertices have been
+colored distinctly. Let \(F\) be the graph on the saved vertices.
+At \(v\in V(F)\) we lose at most \(k-m\) names to injectivity and
+at most \(D-d_F(v)\) further names to colored neighbors. Thus the
+natural list size for the last step is
+\begin{equation}\label{eq:local}
+                m-D+d_F(v)=D+1+d_F(v).
+\end{equation}
+Larger lists can always be trimmed, restricting each matching to the
+surviving entries. Write \(+\) for disjoint union and \(\prism\) for
+the triangular prism.
+
+\begin{lemma}[Local extension]\label{lem:local}
+Let \(F\) be one of the graphs below. Give each \(v\in V(F)\) at least
+\(D+1+d_F(v)\) names. For every choice of the edge matchings, \(F\)
+has an injective DP-coloring.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For \(D=1\), take \(K_2+K_1\).
+\item For \(D=2\), take \(P_5\), \(C_5\), \(C_4+K_1\) or \(C_3+K_2\).
+\item For \(D=3\), take any connected subcubic graph on seven vertices
+with two adjacent vertices of degree three, or take one of
+\[
+        K_4+P_3,\qquad K_4+C_3,\qquad \prism+K_1,\qquad K_{3,3}+K_1 .
+\]
+\end{enumerate}
+\end{lemma}
+
+For (i), trim to \(3,3,2\), with the short list at the isolate.
+Give one endpoint a name outside the short list. The other endpoint
+loses at most two choices, and the isolate can still be colored last.
+Section~\ref{sec:finite} treats all three cases together.
+
+\paragraph{Why adjacency matters.}
+Join two vertices \(u,v\) by a path \(u,w,v\) and give each of \(u,v\)
+two private leaves. Give the branch vertices all names \(0,\ldots,6\),
+give \(w\) all except \(1\), and give the leaves \(2,\ldots,6\).
+These sizes meet~\eqref{eq:local} with equality. In each matched
+pair the branch vertex comes second. The leaf entries apply to
+both leaves at the indicated vertex.
+\[
+\begin{array}{c|cc}
+ & u & v\\ \hline
+ \text{private leaf} &(2,0),\ (6,1)&(2,1),\ (6,0)\\
+ w                  &(0,1),\ (2,0)&(0,1),\ (6,0)
+\end{array}
+\]
+An injection uses all seven names. Only a branch vertex can take \(1\),
+so \(w\) cannot take \(0\). Thus \(u,v\) receive \(0,1\) in some
+order. If \(u\) takes \(0\), no vertex can take \(2\). If \(u\)
+takes \(1\), no vertex can take \(6\).
+
+\begin{lemma}[Selection]\label{lem:select}
+If \(\Delta(G)\le D\) and \(|V(G)|\ge2D+1\), we can add edges without
+exceeding degree \(D\) so that the resulting graph contains an induced
+subgraph from the appropriate part of Lemma~\ref{lem:local}.
+\end{lemma}
+\begin{proof}
+Add edges until no more can be added. The vertices of degree below
+\(D\) form a clique, since any two nonadjacent such vertices could be
+joined. Hence there are at most \(D\) of them, all in one component
+if any exist.
+
+For \(D=1\) take an edge and any third vertex. For \(D=2\) every
+component is a cycle except possibly one isolated vertex or one
+isolated edge, since the ends of any longer path component could be
+joined. Five consecutive vertices of a cycle of length at least five
+give \(P_5\) or \(C_5\). A four-cycle can be taken with any vertex
+outside it. Otherwise there is a triangle, and the remaining vertices
+include an edge since there are at least two of them and at most one
+is isolated.
+
+Let \(D=3\). A component of order at least seven contains a vertex of
+degree three. If all three neighbors of that vertex had degree below
+three, they would form a triangle and each would already have degree
+three. Hence there is an edge \(uv\) with both ends of degree three.
+The union of their closed neighborhoods has at most six vertices
+and induces a connected subgraph. Enlarge it to seven vertices by
+successively adding an adjacent vertex. The two degrees are preserved.
+
+If every component has order at most six, at least one component is
+cubic. A cubic component has even order at least four. At order six
+its complement is \(C_6\) or \(C_3+C_3\), giving the prism or
+\(K_{3,3}\), respectively. Take this component with any outside
+vertex. Otherwise take a cubic \(K_4\). At least three vertices
+remain, and some remaining component has order at least three, since
+at most one component is noncubic. A vertex with two neighbors in
+that component gives an induced \(P_3\) or \(C_3\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small} assuming Lemma~\ref{lem:local}]
+For \(n=0\) take the empty partition and the empty coloring.
+Otherwise we may take \(D=\Delta(G)\), since \(k\ge2\Delta(G)+1\).
+For \(D=0\) color each block greedily with distinct names.
+For \(1\le D\le3\) suppose first that \(n\ge k\). Take the \(m\)-set
+\(U\) supplied by Lemma~\ref{lem:select} and enlarge it arbitrarily
+to a \(k\)-set \(X\). Give the added edges empty matchings. We show
+that \emph{every} DP-coloring of \(G-X\) extends to one injective
+on \(X\).
+
+Insert the vertices of \(X\setm U\) in any order. Whenever such an
+insertion is needed, at least \(k-(k-m-1)-D=m+1-D\) choices remain.
+At \(v\in U\) remove the names already used in \(X\) and the choices
+blocked by colored neighbors. With \(F\) induced by \(U\) in the
+augmented graph, the number of survivors is at least
+\[
+                 k-(k-m)-(D-d_F(v))=D+1+d_F(v).
+\]
+Lemma~\ref{lem:local} completes the extension.
+
+For \(n=k\) the exterior is empty. For \(0<n<k\) add isolated
+vertices with arbitrary \(k\)-lists to reach order \(k\), then
+restrict the injection. For \(n>k\) use induction on \(G-X\) and
+adjoin \(X\) as a full block. All choices of vertex sets can be made
+before the cover is given.
+The block observation and the clique construction in
+Section~\ref{sec:intro} give the two thresholds.
+\end{proof}
+
+\newpage
+\section{The finite extension calculation}\label{sec:finite}
+
+The difficulty in Lemma~\ref{lem:local} is the freedom to vary the
+lists. Seven rows of length at most seven may use many more than seven
+names. We first ask which rows can contain a given name in a
+counterexample. For most graphs, the row sums then determine very few
+list systems. Only at the last stage do we search for edge matchings.
+
+A \emph{board} consists of a graph \(F\) and its lists. Call it
+\emph{good} if every choice of edge matchings permits an injective
+DP-coloring. We number the \(r\) vertices, or rows, from \(0\) to
+\(r-1\), retaining relative order on deletion. The \emph{support} of
+a listed name \(c\) is \(S_c=\{i:c\in L(i)\}\). Two names with the
+same support still give two distinct columns of the incidence matrix.
+
+\subsection{Which supports can occur?}
+
+For a vector \(\ell\) of integer lower bounds on the row sizes we
+define a sufficient test \(T(F,\ell)\). A value of one certifies
+goodness for all boards meeting the bounds. If \(x\) takes a name
+of support \(S\), the new lower bounds are
+\[
+       \ell^{x,S}_y=\ell_y-\ind_{\{y\in S\}}-\ind_{\{xy\in E(F)\}}
+                     \qquad (y\ne x).
+\]
+One loss enforces injectivity and the other accounts for the matching
+on \(xy\). The two losses may coincide. Using \(T\) on smaller graphs
+define
+\begin{equation}\label{eq:supports}
+ \cA(F,\ell)=\{\,\varnothing\ne S\subseteq V(F):
+      T(F-x,\ell^{x,S})=0\text{ for every }x\in S\,\}.
+\end{equation}
+For a family \(\cA\) let \(\cB(\ell,\cA)\) be the multisets of its
+members whose incidence vectors sum to \(\ell\).
+
+Evaluate \(T\) by the first applicable rule.
+\begin{enumerate}
+\item Return one for \(r=0\). Otherwise return zero if some
+\(\ell_i\le0\).
+\item If \(\ell_i\ge r+d_F(i)\) for some \(i\), take the first such
+row and return \(T(F-i,\ell|_{V(F)\setm\{i\}})\).
+\item Return one if \(T(F-x,\ell^{x,V(F)})=1\) for some \(x\).
+\item Return one if and only if
+\(\cB(\ell,\cA(F,\ell))=\varnothing\).
+\end{enumerate}
+Every recursive call to \(T\) has fewer rows. To decide whether a
+multiset exists in the last rule, take a positive coordinate and try
+subtracting each permitted column containing it, keeping all
+coordinates nonnegative. Every realization must use such a column.
+The zero vector is realized by the empty multiset. For equal positive
+coordinates the failure of rule~3 already admits the full support,
+which can be repeated to realize the vector.
+
+\begin{lemma}\label{lem:sizes}
+If \(T(F,\ell)=1\), every board with sizes at least \(\ell\) is
+good. Every bad board of exact positive sizes \(\ell\) has all its
+supports in \(\cA(F,\ell)\).
+\end{lemma}
+\begin{proof}
+Induct on \(r\), the empty graph being immediate. Trim to the exact
+sizes. In rule~2, insert \(i\) last. At most \(r-1\) names have been
+used and at most \(d_F(i)\) more are forbidden. In rule~3 any name at
+\(x\) works, since treating its support as the whole vertex set gives
+valid lower bounds. More generally, if \(S_c\notin\cA(F,\ell)\),
+give \(c\) to a witnessing row \(x\). The surviving sizes are at least
+\(\ell^{x,S_c}\), so induction completes the coloring. Thus in a bad
+board all supports belong to~\eqref{eq:supports}, and together they
+realize the multiset required to defeat rule~4.
+\end{proof}
+
+For each graph of Lemma~\ref{lem:local}, take the exact sizes from
+\eqref{eq:local}. We now need \emph{all} multisets in
+\(\cB(\ell,\cA(F,\ell))\). Order the supports \(S_0,\ldots,S_{b-1}\)
+by decreasing mask \(\sum_{i\in S}2^i\). For the remaining vector \(u\)
+and first allowed index \(p\), put \(E(0,p)=\{()\}\) and for \(u\ne0\)
+use
+\begin{equation}\label{eq:sequences}
+ E(u,p)=\bigcup_{\substack{p\le j<b\\\ind_{S_j}\le u}}
+         \{(S_j)\mathbin{\|}w:w\in E(u-\ind_{S_j},j)\}.
+\end{equation}
+Here \(\ind_S\) denotes the incidence vector and \(\|\) concatenates
+sequences. Each multiset has a unique sorted representation in
+\(E(\ell,0)\). Give its columns successive names starting at zero.
+This accounts for all boards that can fail, up to a common renaming,
+which transports the edge matchings bijectively.
+
+\paragraph{A seven-row example.}
+Take the tree with edges \(04,15,25,36,46,56\). Its size vector is
+\((5,5,5,5,6,7,7)\). The family in~\eqref{eq:supports} consists of the
+full set, the seven sets omitting one row, and the set omitting
+\(1,2\). Each column misses at most one of \(0,1,3,4\). If there are
+\(q\) columns, these four rows have \(4q-21\) omissions, so
+\(4q-21\le q\). Rows \(5,6\) require \(q\ge7\). Thus \(q=7\) and
+every column misses exactly one of the four specified rows. Both
+omissions at row \(2\) must coincide with those at row \(1\).
+The unique sequence of masks is
+\((126,126,121,121,119,119,111)\).
+
+\subsection{Using the lists}
+
+The next sufficient test \(W(F,L)\) retains the actual names. To form
+a child for \(x\) and \(c\in L(x)\), delete \(x\), remove \(c\) from
+all other lists, and strike one surviving name at each neighbor of
+\(x\), independently in all possible ways. An empty row stays empty.
+We sometimes exempt one neighbor \(y\) from the extra strike.
+Write \(P(x,c)\) for the assertion that \(W=1\) on every child and
+\(P_y(x,c)\) for the same assertion with \(y\) exempt. With no
+strikes to make there is a single child.
+
+Evaluate \(W\) in the following order, with \(\ell_i=|L(i)|\).
+\begin{enumerate}
+\item Return one on the empty graph and zero if any row is empty.
+\item If \(\ell_i\ge r+d_F(i)\) for some \(i\), delete the first
+such row and return \(W\) on the restricted board.
+\item Return one if \(T(F,\ell)=1\) or some listed name has support
+outside \(\cA(F,\ell)\).
+\item Return one if \(P(x,c)\) holds for some \(x,c\).
+\item Return one if some ordered adjacent pair \(x,y\) satisfies
+\begin{equation}\label{eq:exempt}
+                |\{c\in L(x):P_y(x,c)\}|>|L(y)|.
+\end{equation}
+Otherwise return zero.
+\end{enumerate}
+
+\begin{lemma}\label{lem:fixed}
+If \(W(F,L)=1\), the board is good.
+\end{lemma}
+\begin{proof}
+Induct on the number of rows. The first three rules follow from
+the last insertion argument and Lemma~\ref{lem:sizes}. Fix the
+matchings. After choosing \(c\) at \(x\), each neighbor loses at
+most one further name to its matching with \(x\). When there is
+no such loss, discard any survivor if one exists. The resulting
+board is among the children in rule~4, and its coloring extends
+by \(x=c\). In rule~5 at most \(|L(y)|\) choices at \(x\) have
+mates at \(y\). Choose one of the names counted in~\eqref{eq:exempt}
+that has no such mate. We can now exempt \(y\) and use the same
+argument.
+\end{proof}
+
+\subsection{An exact test for the remaining boards}
+
+On a board that survives these reductions, it is economical to list
+the injections first. A family of matchings obstructs the board if
+it hits every injection. The essential restriction is that all the
+pairs chosen on any one edge must belong to a single matching.
+
+Let \(J\) be the injections from the lists, ignoring edge constraints.
+The relevant pairs are
+\[
+ \cP=\{\,(i,j,a,b):ij\in E(F),\ i<j,\ a\in L(i),\
+                                b\in L(j),\ a\ne b\,\}.
+\]
+For \(p=(i,j,a,b)\in\cP\) let \(C_p=\{f\in J:f(i)=a,\ f(j)=b\}\). Equal-name pairs meet no
+injection. Let \(I_p\) consist of all tuples on edge \(ij\) sharing
+the left name \(a\) or the right name \(b\), including \(p\) itself. A subfamily is compatible if it contains
+no two distinct tuples \(p,p'\) with \(p'\in I_p\).
+
+For \(R\subseteq J\) and \(A\subseteq\cP\), let \(H(R,A)\) test whether
+a compatible subfamily of \(A\) covers \(R\). Set
+\(H(\varnothing,A)=1\). Otherwise take \(f\in R\), and list the tuples
+in \(A\) covering \(f\) as \(p_1,\ldots,p_b\). Use
+\begin{equation}\label{eq:hit}
+ H(R,A)=\bigvee_{j=1}^{b}
+ H\bigl(R\setm C_{p_j},\
+     A\setm(I_{p_j}\cup\{p_1,\ldots,p_{j-1}\})\bigr),
+\end{equation}
+where the empty disjunction is zero.
+
+\begin{lemma}\label{lem:exact}
+The board is good if and only if \(H(J,\cP)=0\).
+\end{lemma}
+\begin{proof}
+In a compatible cover of \(R\), take the first \(p_j\) covering \(f\).
+The other tuples cover \(R\setm C_{p_j}\) and avoid all the exclusions
+in the corresponding child. Conversely a solution at that child can
+be enlarged by \(p_j\). Each step removes \(f\), proving the recurrence
+by induction. Compatible subfamilies are precisely partial matchings
+on the individual edges after equal-name pairs have been discarded.
+Thus a positive answer at the root is equivalent to a choice of
+matchings obstructing all injections.
+\end{proof}
+
+\subsection{Exhaustion of the local graphs}\label{sec:census}
+
+\paragraph{Graph generation.}
+In the connected seven-vertex case, label an edge between vertices of
+degree three as \(01\), and let \(2,3\) be the other neighbors of \(0\).
+According as \(0,1\) have zero, one or two common neighbors, the other
+neighbors of \(1\) may be labeled \(\{4,5\}\), \(\{2,4\}\) or
+\(\{2,3\}\). In each case run over all \(2^{10}\) subsets of the pairs
+on \(2,\ldots,6\). Keeping connected subcubic graphs gives respectively
+\(264,144,66\) labelings. Use the lexicographically least tuple of
+neighbor masks over all numberings in nondecreasing degree order.
+This identifies exactly the isomorphic graphs, since the masks
+determine all adjacencies and isomorphisms preserve degrees.
+The \(474\) labelings give \(48\) representatives.
+
+For a separate count let \(r_0,r_1,r_2\) be the three numbers above
+and \(a_j(F)\) the number of edges joining degree-three vertices with
+\(j\) common neighbors. Counting labeled graphs with one such edge
+marked gives the check
+\[
+ \sum_F \frac{7!}{|\operatorname{Aut}(F)|}\,a_j(F)
+    = \binom72\binom52\binom2j\binom3{2-j}r_j .
+\]
+On the right, order the two ends by label, choose the other neighbors
+of the first and then those of the second.
+
+In the other cases number components in the given order and use
+consecutive labels along paths and cycles, except that \(4\) is the
+middle vertex of \(P_3\) in \(K_4+P_3\). The prism has triangles
+\(012,345\) joined by \(03,14,25\). The parts of \(K_{3,3}\) are
+\(\{0,2,4\}\) and \(\{1,3,5\}\).
+
+\paragraph{Evaluation.}
+For each graph form \(\cA\) by~\eqref{eq:supports} and generate
+\(E(\ell,0)\) by~\eqref{eq:sequences}. Apply \(W\) to each board.
+For \(W\) and the children, number names by increasing nonempty support
+mask with multiplicity. For the root choice of \(c\), keep the
+decreasing order of~\eqref{eq:sequences}.
+\begin{enumerate}
+\item If \(W=1\), the board is settled. If \(W=0\) and there are at
+most five rows, evaluate~\eqref{eq:hit} directly.
+\item On each remaining seven-row board, let \(c\) be the least name
+of minimum support size. Take the first \(x\) with \(N_F[x]\subseteq S_c\).
+Table~\ref{tab:detail} gives all ten witnesses. After removing \(c\),
+strike one survivor per neighbor if possible, even if the partial
+matching leaves \(c\) unmatched or pairs it with itself. Counting
+up to a common renaming at each root with the remaining rows fixed
+gives \(251\) distinct children across the ten rows.
+\item Apply \(W\) to each distinct child and evaluate~\eqref{eq:hit}
+on every child returning zero.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Exhaustion for Lemma~\ref{lem:local}. The \emph{Supports} column
+gives the sum of \(|\cA|\) over the graphs. Of the patterns
+in~\eqref{eq:sequences}, \emph{Left} records how many have \(W=0\).
+The last three columns count exact tests, injections at their roots
+and visits in their recursion trees.}\label{tab:totals}
+\small
+\setlength{\tabcolsep}{4.7pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Family & Graphs & Supports & Patterns & Left & Exact & Injections & Visits\\
+\midrule
+\(K_2+K_1\) & 1 & 1 & 0 & 0 & 0 & 0 & 0\\
+\(P_5\)     & 1 & 1 & 0 & 0 & 0 & 0 & 0\\
+\(C_5\)     & 1 & 1 & 1 & 1 & 1 & 120 & 540\\
+\(C_4+K_1\) & 1 & 2 & 1 & 0 & 0 & 0 & 0\\
+\(C_3+K_2\) & 1 & 1 & 0 & 0 & 0 & 0 & 0\\
+\addlinespace
+Connected, 6 edges  & 1 & 9 & 1 & 0 & 0 & 0 & 0\\
+Connected, 7 edges  & 9 & 69 & 27 & 0 & 0 & 0 & 0\\
+Connected, 8 edges  & 19 & 125 & 30 & 0 & 0 & 0 & 0\\
+Connected, 9 edges  & 15 & 84 & 16 & 1 & 1 & 426 & 52,401\\
+Connected, 10 edges & 4 & 15 & 4 & 4 & 5 & 2,112 & 385,917\\
+\addlinespace
+\(K_4+P_3\)     & 1 & 20 & 27 & 3 & 3 & 654 & 672\\
+\(K_4+C_3\)     & 1 & 9 & 2 & 1 & 2 & 579 & 12,177\\
+\(\prism+K_1\)  & 1 & 8 & 1 & 0 & 0 & 0 & 0\\
+\(K_{3,3}+K_1\) & 1 & 10 & 12 & 1 & 14 & 3,916 & 22,076\\
+\midrule
+Total & 57 & 355 & 122 & 11 & 26 & 7,807 & 473,783\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{The seven-row boards left by \(W\). Neighbor sets and lists
+are given by masks, with \(p=127\) and \(A=(63,p,p,p,p,p,p)\).
+All exact tests returned zero.}\label{tab:detail}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcrrrr@{}}
+\toprule
+Graph or neighbor masks & List masks & \((x,c)\) & Children & Exact & Injections & Visits\\
+\midrule
+\((6,13,19,98,100,88,56)\)& \(A\)& \((3,6)\)&5&1&426&90,072\\
+\((6,25,41,70,98,84,56)\)& \(A\)& \((3,6)\)&5&1&426&90,602\\
+\((6,25,97,50,74,76,52)\)& \(A\)& \((3,6)\)&5&2&834&128,371\\
+\((6,25,97,98,98,28,28)\)& \(A\)& \((3,6)\)&5&1&426&76,872\\
+\((24,40,48,67,69,70,56)\)& \((111,95,63,p,p,p,p)\)& \((1,4)\)&5&1&426&52,401\\
+\addlinespace
+\(K_4+P_3\)& \((p,p,p,p,111,31,31)\)& \((0,5)\)&37&1&228&144\\
+\(K_4+P_3\)& \((p,p,p,p,119,47,31)\)& \((0,6)\)&77&1&234&198\\
+\(K_4+P_3\)& \((p,p,p,p,123,103,31)\)& \((0,2)\)&54&1&192&330\\
+\(K_4+C_3\)& \((p,p,p,p,111,95,63)\)& \((0,4)\)&37&2&579&12,177\\
+\(K_{3,3}+K_1\)& \((p,p,p,p,p,p,15)\)& \((0,4)\)&21&14&3,916&22,076\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+To reproduce the visit counts, order both injections and tuples
+lexicographically. Among the first at most \(21\) uncovered injections
+take the first with the fewest available tuples, ending the scan as
+soon as this number is zero or one. Order its tuples by decreasing
+\(|R\cap C_p|\), breaking ties lexicographically. The scan limit
+only chooses the injection. All its available tuples enter the
+disjunction. Count the root and all terminal visits.
+
+For instance, in the first row of Table~\ref{tab:detail}, name \(6\)
+is missing only at vertex \(0\), and the neighbors of \(3\) are
+\(1,5,6\). After assigning \(6\) to \(3\) the six remaining rows have
+the same six names before the extra strikes. The three strikes give
+five equality patterns. Four pass \(W\). When the struck names are
+distinct, inclusion--exclusion leaves
+\(6!-3\cdot5!+3\cdot4!-3!=426\) injections.
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:local}]
+The calculation in Table~\ref{tab:totals} gives \(122\) patterns.
+The numbers with \(5,7,8,9,10,11\) names are respectively
+\(2,83,28,4,3,2\). The only board of order at most five left by \(W\)
+is \(C_5\) with five identical lists. It accounts for \(120\)
+injections. Together with Table~\ref{tab:detail} this gives \(26\)
+exact tests, all with \(H=0\). Lemma~\ref{lem:exact} settles those
+boards. By Lemma~\ref{lem:fixed} and the child construction every
+root pattern is good. Lemma~\ref{lem:sizes} excludes any other bad
+board at equality in~\eqref{eq:local}. Trimming finishes the proof.
+\end{proof}
+
+\paragraph{Scope of the computation.}
+The accompanying program \texttt{verify\_sharp\_edp.py} generates
+both tables from the recurrences above. As a check on the exact
+test it also searches directly over perfect edge matchings on all
+\(237\) boards with one to three labeled vertices and two-element
+lists from three names. This suffices since any partial matching
+extends to a perfect one on two such lists. Only the exhaustion for
+Lemma~\ref{lem:local} enters the proofs.
+
+\section{The limit of extension from the exterior}\label{sec:barrier}
+
+The proof of Theorem~\ref{thm:small} chooses a \(k\)-set \(X\) on
+which we can extend \emph{every} coloring of \(G-X\) injectively.
+Peng and Wu~\cite[Theorem~3(a)]{PWlinear} used high girth to obstruct
+this property for \(k\le\binom D2+1\). Their construction leaves
+nested lists on \(X\). We use the edges inside \(X\) as well, gaining
+two more values of \(k\). This brings the obstruction down to degree
+four at the sharp candidate \(k=2D+1\).
+
+\begin{proposition}\label{prop:barrier}
+Let \(D\ge4\) and \(2D+1\le k\le\binom D2+3\). There is a finite
+\(D\)-regular graph \(G\) of order divisible by \(k\) such that for
+every \(k\)-set \(X\subset V(G)\) there are a plain \(k\)-cover of
+\(G\) and a DP-coloring of \(G-X\) using each name equally often
+that has no extension injective on \(X\).
+\end{proposition}
+
+\begin{proof}
+We recall the finite high-girth construction of~\cite{PWlinear}.
+Take all words of length at most \(k\) on \(D\) letters with unequal
+consecutive letters, including the empty word. For each letter \(a\)
+let an involution interchange \(w\) and \(aw\) whenever both are
+in the set, fixing all unpaired words. The pairs for a fixed letter
+are disjoint. A nonempty product of at most \(k\) generators with
+unequal consecutive letters moves the empty word, since every step
+prepends a letter. The generators are distinct nonidentity
+involutions, so the undirected Cayley graph of the finite group
+they generate is simple and \(D\)-regular. A cycle of length at most
+\(k\) would yield such a product equal to the identity. Take \(k\)
+disjoint copies of this graph.
+
+Fix \(X\). Then \(F=G[X]\) is a forest. In this proof number its
+rows from \(1\) to \(k\) in order of nonincreasing degree
+\(d_1,\ldots,d_k\) in \(F\). Use \([k]=\{1,\ldots,k\}\) at every
+vertex, leave the matchings outside \(X\) empty, and color the
+exterior cyclically with the \(k\) names. At row \(i\) leave precisely
+\begin{equation}\label{eq:nested}
+                         [k-D+d_i].
+\end{equation}
+Indeed, pair each omitted name against the chosen exterior name on a
+different one of the \(D-d_i\) crossing edges at row \(i\).
+
+Write \(h=D-1\), \(T=[h]\), and \(a_i=k+1-i\). In an injection the
+\(i\) largest names need \(i\) distinct rows, each listing \(a_i\).
+By nesting we may thus assume
+\[
+                 d_i\ge D+1-i\qquad(1\le i\le h).
+\]
+Let \(q=\sum_{i=1}^h(d_i-D-1+i)\), and let \(e(J)\) denote the number
+of edges of \(J\). Counting the degrees in \(T\) gives
+\begin{equation}\label{eq:surplus}
+  q+\bigl(h-1-e(F[T])\bigr)+e(F-T)
+     = e(F)-\binom D2-1\le 1 .
+\end{equation}
+Indeed, their sum is \(\binom D2+h+q\), while
+\(e(F)\le k-1\). All three terms on the left are nonnegative.
+
+\paragraph{One unit of surplus.}
+If \(q=1\), then \(F[T]\) is a tree and \(F-T\) is edgeless.
+An outside vertex has at most one neighbor in the tree, so every
+outside degree is at most one. The surplus is at a single rank
+\(j>1\), since \(d_1\le D\). It creates a tie \(d_{j-1}=d_j\).
+By~\eqref{eq:nested}, assigning the largest \(h\) names in decreasing
+order forces \(a_i\) at row \(i\) except that \(a_{j-1},a_j\)
+can be interchanged on the two tied rows. If they are adjacent,
+forbid both orders on their edge. Otherwise each has a neighbor
+in \(T\) outside the pair. Forbid \(a_j\) at each tied row against
+the forced name of such a neighbor. Both possibilities are excluded.
+
+\paragraph{No surplus.}
+If \(q=0\), rows \(1,\ldots,h-1\) are forced in turn to take
+\(a_1,\ldots,a_{h-1}\), since \(d_h=2\). An edge between forced rows
+suffices to forbid their assigned pair. Suppose then that the forced
+rows are independent. By~\eqref{eq:surplus},
+\(e(F[T])\ge h-2\ge1\), so row \(h\) meets a forced row.
+
+Every outside vertex of degree two also meets a forced row.
+If \(F-T\) has no edges, both its neighbors lie in \(T\). Otherwise
+\eqref{eq:surplus} gives \(e(F-T)=1\) and \(e(F[T])=h-1\).
+All \(h-1\ge2\) edges in \(T\) meet row \(h\), using its entire
+degree. The outside vertex has a neighbor in \(T\), which must
+therefore be forced. Now forbid \(a_h\) at every degree-two row
+against the assigned name of one forced neighbor. These constraints
+use separate edges. By~\eqref{eq:nested} the name \(a_h\) can occur
+nowhere else among the unassigned rows. This completes the obstruction.
+\end{proof}
+
+For \(D=4\) the interval consists of \(k=9\). Of the \(129\)
+nonisomorphic forests on nine vertices of maximum degree at most four,
+\(114\) already fail the nested list condition. The program constructs
+the internal matchings and checks nonextension on the other \(15\).
+The quantifier order in Proposition~\ref{prop:barrier} is essential.
+Both the cover and the exterior assignment may depend on \(X\).
+
+\section{Prescribed partitions in arbitrary degree}\label{sec:linear}
+
+We now allow every block to be prescribed. Pad each block to \(k\)
+vertices with isolated vertices carrying arbitrary \(k\)-lists. Call
+the vertices in a block its rows. Within a block the support of a set
+of names is the set of rows listing at least one of them.
+
+An individual name occurring in few rows offers little freedom for
+an exchange. Grouping such names allows a choice to move between
+rows while the name representing it changes. We use the simultaneous
+switch of Peng and Wu~\cite[Lemma~2.3]{PWstrong}. Two observations
+reduce the list size required for this argument. A block that could
+fail to extend has many rows concentrated on the same \(k-1\) names.
+For such blocks a capped sum of support sizes gives sufficiently
+large groups using only \(3L\) rows for support \(L\), in place of
+\(9L/2\) in~\cite[Lemma~2.2]{PWstrong}.
+
+\subsection{Locating the blocks that need simultaneous choices}
+
+\begin{lemma}\label{lem:exchange}
+Suppose that a DP-coloring of some subset of the vertices outside
+a block cannot be extended to the block with distinct names. Then
+there is a set \(P\) of \(k-1\) names such that at least \(k-D+1\)
+rows \(y\) of the block satisfy
+\begin{equation}\label{eq:common}
+                         |L(y)\setm P|\le D.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep the exterior fixed and color as many rows as possible with
+distinct names. Let \(P_0\) be the set of names used in the block,
+and take an uncolored row \(x\). At least \(k-D\) names at \(x\)
+are compatible with all its colored neighbors. Each is in \(P_0\),
+by maximality. In particular \(|L(x)\setm P_0|\le D\).
+
+For each such name separately, uncolor the row \(y\) holding it and
+give it to \(x\). This preserves both the maximum number of colored
+rows and the set \(P_0\). Thus \(|L(y)\setm P_0|\le D\), since among
+\(D+1\) unused names at least one would be compatible with every
+colored neighbor. We have found \(k-D\) distinct holders in addition
+to \(x\). Enlarge \(P_0\) to size \(k-1\) using names from any list.
+\end{proof}
+
+By the contrapositive, we can postpone every block without such a
+set \(P\) and insert these blocks successively at the end. The
+remaining blocks will be treated together.
+
+\subsection{Grouping names of small support}
+
+\begin{lemma}\label{lem:group}
+Let \(h,L\) be positive integers. Suppose \(N\ge3L\) rows each list at
+least \(h\) names, and each name occurs on at most \(L\) rows. Then
+the names can be partitioned into \(h\) groups, each supported on
+at least \(L\) rows.
+\end{lemma}
+\begin{proof}
+Allow empty groups provisionally. If \(d_i\) is the support size of
+group \(i\), choose an allocation maximizing
+\[
+                         \sum_{i=1}^h\min(d_i,2L).
+\]
+Suppose \(d_a<L\). Consider separately every possible move of one
+name from another group to \(a\). The receiving summand gains the
+entire number of occurrences outside the support of \(a\), since
+\(d_a+L<2L\). The sum of these gains is at least \(h(N-d_a)\).
+
+For a donor group \(i\), let \(u_c\) count the rows met by \(c\)
+and no other name of that group. These sets of rows are disjoint,
+so \(\sum_c u_c\le d_i\). If \(d_i\le2L\), the sum of the losses
+from this donor is at most \(2L\). If \(d_i>2L\), a move loses
+\(\max\{0,u_c-(d_i-2L)\}\). When any loss is positive, their sum
+is at most \(\sum_c u_c-(d_i-2L)\le2L\). Maximality now gives
+\[
+                   2Lh<h(N-d_a)\le 2L(h-1),
+\]
+a contradiction.
+\end{proof}
+
+\subsection{Simultaneous switches}
+
+A \emph{slot} is a set of names in one block. Slots of the same block
+are disjoint, and slots of different blocks have distinct labels.
+At a row \(x\) listing some name of slot \(a\), choose one such name
+as its representative at \(x\). Representatives of different slots
+at a row are distinct, so pulling back the edge matchings to slots
+again gives matchings. Assigning distinct slots in a block assigns
+distinct names there.
+
+Write \(A_x\) for the slots available at \(x\), \(R\) for the number
+of rows under consideration in its block and \(d_a\) for the number
+of these rows admitting \(a\). We include the switching argument to
+specify the count when both ends of an edge belong to one block.
+
+\begin{lemma}[Peng and Wu {\cite[Lemma~2.3]{PWstrong}}]\label{lem:switch}
+Suppose each block admits an injection of its rows into their
+available slots when edge constraints are ignored. Suppose the graph
+on all rows has maximum degree at most \(D\) and the constraints on
+each edge form a matching. If a common real \(Q>0\) satisfies
+\begin{equation}\label{eq:switch}
+                    |A_x|-R+d_a-D\ \ge\ Q+\frac{d_aD}{Q}
+                         \qquad(a\in A_x),
+\end{equation}
+then the injections can be chosen simultaneously to avoid all
+constraints.
+\end{lemma}
+\begin{proof}
+Call an individual forbidden pair a constraint. For a subset \(S\)
+of the constraints let \(\Omega(S)\) be the family of simultaneous
+injections avoiding \(S\). We put additional conditions after a
+vertical bar. We prove by induction on \(|S|\) that \(\Omega(S)\)
+is nonempty and that
+\begin{equation}\label{eq:marginal}
+               Q|\Omega(S\mid x=a)|\le|\Omega(S)|
+                     \qquad(a\in A_x).
+\end{equation}
+
+Fix \(a\), delete every constraint in \(S\) mentioning \(a\) at any
+row of its block, and call the remaining set \(S'\). Put
+\(B=Q+d_aD/Q\). We claim
+\begin{align}
+ B|\Omega(S'\mid x=a)|      &\le |\Omega(S')|,\label{eq:free}\\
+ B|\Omega(S'\mid x=a,z=b)|  &\le |\Omega(S'\mid z=b)|,\label{eq:pinned}
+\end{align}
+where~\eqref{eq:pinned} concerns any deleted constraint \(x=a,z=b\).
+
+Start with an injection on the left and try each \(c\in A_x\) at
+\(x\), including \(c=a\). For an unused slot replace \(a\) by \(c\).
+For another occupied slot exchange with its holder if that row admits
+\(a\). At most \(R-d_a\) choices fail this incidence test. The new
+holder of \(a\) has no constraint on this assignment in \(S'\).
+Each unchanged neighbor excludes at most one choice at \(x\).
+In~\eqref{eq:pinned} we must keep \(z=b\) fixed. If \(z\) is in the
+same block this costs at most one choice, and \(z=b\) excludes no
+further choice on \(xz\), since its only possible mate there was
+deleted. Thus the cost is at most \(D\) in either count.
+
+By~\eqref{eq:switch} at least \(B\) choices survive. The image
+identifies \(c\) at \(x\). If \(a\) is now unused, restore it at
+\(x\). Otherwise exchange with its current holder, with the identity
+move understood when that holder is \(x\). This recovers the input
+and the choice, proving both counts.
+
+For \(S=\varnothing\) the initial injections and~\eqref{eq:free}
+give the claim. If \(a\) occurs in \(S\), we deleted at least one
+and at most \(d_aD\) constraints. For each, apply~\eqref{eq:pinned}
+and the induction bound at \(z=b\) in \(\Omega(S')\). At most
+\(|\Omega(S')|/(BQ)\) injections violate that constraint. Hence
+\[
+ |\Omega(S)|\ge\left(1-\frac{d_aD}{BQ}\right)|\Omega(S')|
+               =\frac QB|\Omega(S')|>0.
+\]
+One occurring slot proves nonemptiness. Applying this estimate to
+each occurring slot and using~\eqref{eq:free} gives~\eqref{eq:marginal}
+by containment. For any absent slot use~\eqref{eq:free} with \(S'=S\).
+\end{proof}
+
+\subsection{Preparing the blocks and finishing the coloring}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+In each block retained after Lemma~\ref{lem:exchange}, fix a witnessing
+set \(P\) and a set \(Y\) of exactly \(N=k-D+1\) rows
+satisfying~\eqref{eq:common}. Call a name \emph{frequent} if it occurs
+in at least \(10D\) rows of the padded block and \emph{rare} otherwise.
+Let \(u\) count the rare names in \(P\). Each row of \(Y\) misses at
+most \(D-1\) members of \(P\), and each rare member is missing from
+at least \(N-10D\) rows of \(Y\). Since \(N\ge29D\), we obtain
+\begin{equation}\label{eq:rare}
+ u(N-10D)\le N(D-1),\qquad
+ u\le\frac{29}{19}(D-1)\le\frac53(D-1).
+\end{equation}
+
+Let \(H\) count all frequent names of the block and set
+\(h=\max\{0,k-H\}\). We have \(H\ge k-1-u\), so \(h\le1+u\le5D/3\).
+Write \(p_x\) for the number of rare names at \(x\).
+Set aside the rows with \(p_x\ge8D/3\). Each \(y\in Y\) has
+\(p_y\le D+u<8D/3\), so at most \(D-1\) rows are set aside.
+Let \(r\) be their number and put \(R=k-r\).
+
+Use all frequent names as singleton slots. Each original row lists
+at least \(h\) rare names. If \(h>0\), apply Lemma~\ref{lem:group}
+to the rare names on all \(k\) rows, with \(L=10D\). The assumption
+\(k\ge30D\) supplies the required \(3L\) rows. Retain any
+\(b=\max\{0,h-r\}\) of the resulting groups as additional slots.
+When \(h=0\) take \(b=0\). On the \(R\) remaining rows choose
+representatives as above. We have
+\begin{equation}\label{eq:slots}
+     H+b\ge R,\qquad d_a\ge10D-r,\qquad
+     |A_x|\ge k-p_x>k-\tfrac83D .
+\end{equation}
+The middle bound allows for all removed rows. The last bound uses
+only the singleton slots.
+
+Hall's theorem~\cite{Hall} gives an injection in each block before
+the edge constraints are imposed. Indeed, any nonempty set of at
+most \(k-8D/3\) remaining rows sees enough slots at a single row.
+A larger set misses fewer than \(8D/3-r<10D-r\) of the remaining
+rows and hence sees every slot.
+
+With \(Q=3D\) the difference of the two sides of~\eqref{eq:switch}
+satisfies
+\[
+ |A_x|-R+\tfrac23d_a-4D
+   > r-\tfrac83D+\tfrac23(10D-r)-4D
+   = \tfrac13r\ge0 .
+\]
+Apply Lemma~\ref{lem:switch} jointly to the remaining rows of all
+retained blocks, and read the representatives.
+
+Insert the rows set aside earlier in any order, using rare names.
+At most \(b\) rare names in the block were used by the injections,
+at most \(r-1\) by previous insertions, and at most \(D\) choices are
+forbidden by colored neighbors. There is a choice since
+\[
+                    b+r+D=\max\{h,r\}+D\le8D/3\le p_x .
+\]
+Finally insert the postponed blocks by Lemma~\ref{lem:exchange} and
+delete the padding. The quota argument and clique example of
+Section~\ref{sec:intro} give the asserted inequalities.
+\end{proof}
+
+\section{When two names suffice}\label{sec:two}
+
+Consider three disjoint trees of order three. A plain two-cover can
+force each tree to be monochromatic by matching opposite names on
+every edge. The two loads then differ by at least three. Replacing one
+tree by an isolated vertex makes strong equity possible for every
+two-cover, even when the lists vary.
+
+The reason is that completing the matchings leaves just two colorings
+of each tree. They differ at every vertex. This lets us control the
+largest load by choosing between the two colorings one component at
+a time.
+
+\newpage
+\begin{theorem}[Plain witnesses]\label{thm:binary}
+For \(k=1,2\) and every finite simple graph \(G\), the following
+conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every \(k\)-cover of \(G\) admits a strongly equitable DP-coloring.
+\item Every plain \(k\)-cover of \(G\) admits a strongly equitable DP-coloring.
+\end{enumerate}
+For \(k=1\) the criterion is that \(G\) be edgeless. For \(k=2\)
+the criterion is that \(G\) be a forest satisfying~\eqref{eq:binary}. Write \(m_1\ge\cdots\ge m_r\) for the orders of its odd
+components, including isolated vertices. Let \(e\) be the largest
+even component order, or zero if there is none, and put
+\(p=|V(G)|\bmod 2\). The inequalities are
+\begin{equation}\label{eq:binary}
+      e\le r+p,\qquad
+      m_i\le r-i+p+\ind_{\{i\ {\rm even}\}}
+                     \qquad(1\le i\le r).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+An edge suffices to forbid the only pair in a plain one-cover, and
+an edgeless graph with singleton lists always satisfies both quotas.
+Take \(k=2\). Equity already implies strong equity, since two loads
+of \(\lceil n/2\rceil\) exceed \(n\) when \(n\) is odd and the
+extra condition is automatic when \(n\) is even.
+
+\paragraph{Necessity from plain covers.}
+On a cycle force equal names along a spanning path by matching
+opposites, and force unequal names on the closing edge by matching
+identical names. Leave the other matchings empty. There is no
+DP-coloring, so we may assume \(G\) is a forest.
+
+On a tree prescribe any binary assignment. Force equality or
+inequality on each edge as prescribed. Exactly that assignment and
+its complement survive. Thus on a component of order \(m\) we can
+prescribe the magnitude of the difference of the two loads to be
+any integer in \(\{m,m-2,\ldots,m\bmod2\}\). The final difference
+must have absolute value at most \(p\).
+
+If \(e>r+p\), prescribe magnitude \(e\) on one largest even component,
+zero on all other even components and one on each odd component.
+The difference has magnitude at least \(e-r>p\). If the inequality
+for \(m_i\) fails, let \(j\) be the largest odd integer at most \(i\).
+Prescribe magnitude \(m_i\) on each of the first \(j\) odd components,
+one on the other odd components and zero on the even ones. The first
+\(j\) contributions have sum of magnitude at least \(m_i\), since
+\(j\) is odd. Even after all cancellations the magnitude is at least
+\(m_i-(r-j)>p\). Here \(r-j=r-i+\ind_{\{i\ {\rm even}\}}\).
+This proves necessity and supplies a plain witness for every failure.
+
+\paragraph{Sufficiency for arbitrary covers.}
+Complete each edge matching to a perfect matching, which only adds
+constraints. On each tree the two choices at a root propagate
+uniquely. The resulting colorings use different names at every
+vertex. Thus on a tree of order \(m\) their loads of any one name
+sum to at most \(m\).
+
+After coloring \(N\) vertices let the excess of a name \(c\) be
+\(2|f^{-1}(c)|-N\). At most one excess is positive. If one is
+positive, choose the coloring of the next tree that uses this name
+less often, breaking ties arbitrarily. Its excess increases by at
+most zero for an even tree and at most \(-1\) for an odd tree.
+If there is no positive excess, take either coloring. Any other
+excess can increase by at most the order of the new tree.
+
+Process all even components first. Every excess stays at most \(e\),
+since any previously nonpositive excess grows by at most \(e\).
+Now process the odd components in the order \(m_1,\ldots,m_r\).
+After \(i\) of them every excess is at most \(r-i+p\). For \(i=0\)
+this follows from~\eqref{eq:binary}. A positive excess drops by at
+least one at step \(i\). A nonpositive excess before that step is
+at most \(-\ind_{\{i\ {\rm even}\}}\), since it has the parity of
+the previous total \(N\), which is congruent to \(i-1\) modulo two.
+Its increase is at most \(m_i\), giving the claimed bound by
+\eqref{eq:binary}. At \(i=r\) every excess is at most \(p\).
+This gives the required quota, also when \(r=0\).
+\end{proof}
+
+For the orders \(3,3,1\) all three bounds on odd components hold with
+equality. Omitting the extra unit at even indices would already
+exclude the second tree in this example.
+
+\section{Concluding remarks}\label{sec:end}
+
+Two questions remain. First, does
+\(g(D)=\gse(D)=2D+1\) hold for every \(D\ge4\)? Even the single-block
+case of~\cite[\S6, item~3]{KKX} remains to be settled in general
+when \(\Delta\ge4\) and \(2\Delta<n<30\Delta\).
+Proposition~\ref{prop:barrier} shows that already for \(D=4\) and
+\(k=9\), an induction removing a full block must allow some control
+over the coloring chosen on its exterior.
+
+Second, if a \(k\)-cover prevents strong equity, does some plain
+\(k\)-cover of the same graph do so for \(k\ge3\)? In the binary
+case a single name can have positive excess at each step. With
+larger lists several names can simultaneously exceed their share,
+and choosing a coloring of the next component has to take account
+of all of them.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{DP}
+Z.~Dvo\v r\'ak and L.~Postle,
+Correspondence coloring and its application to list-coloring planar
+graphs without cycles of lengths 4 to 8,
+\emph{J. Combin. Theory Ser. B} \textbf{129} (2018), 38--54.
+\doi{10.1016/j.jctb.2017.09.001}.
+
+\bibitem{HS}
+A.~Hajnal and E.~Szemer\'edi,
+Proof of a conjecture of P.~Erd\H os,
+in \emph{Combinatorial Theory and Its Applications, II}
+(Balatonf\"ured, 1969), Colloq. Math. Soc. J\'anos Bolyai~4,
+North-Holland, Amsterdam, 1970, 601--623.
+
+\bibitem{Hall}
+P.~Hall, On representatives of subsets,
+\emph{J. London Math. Soc.} \textbf{10} (1935), no.~1, 26--30.
+\doi{10.1112/jlms/s1-10.37.26}.
+
+\bibitem{KKX}
+H.~A. Kierstead, A.~V. Kostochka and Z.~Xiang,
+An introduction to equitable DP coloring of graphs,
+preprint, 2026. \href{https://arxiv.org/abs/2605.17783}{arXiv:2605.17783}.
+
+\bibitem{KPW}
+A.~V. Kostochka, M.~J. Pelsmajer and D.~B. West,
+A list analogue of equitable coloring,
+\emph{J. Graph Theory} \textbf{44} (2003), no.~3, 166--177.
+\doi{10.1002/jgt.10137}.
+
+\bibitem{PWlinear}
+Q.~Peng and P.~Wu,
+Linear bounds for equitable and strongly equitable DP-coloring,
+Zenodo preprint, 2026. \doi{10.5281/zenodo.25010699}.
+
+\bibitem{PWstrong}
+Q.~Peng and P.~Wu,
+Strongly equitable DP-coloring and list coloring,
+Zenodo preprint, 2026. \doi{10.5281/zenodo.25109175}.
+\end{thebibliography}
+\end{document}
