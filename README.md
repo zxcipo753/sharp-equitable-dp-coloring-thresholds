@@ -1,57 +1,75 @@
 # Sharp Equitable DP-Coloring Thresholds
 
-**Peiwei Wu and Qian Peng** · December 12, 2026  
+[Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485) · December 13, 2026 · v2.0.0  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
 
-For graphs of maximum degree at most $D$, the equitable and strongly equitable DP-coloring thresholds satisfy
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Standalone verifier](verify.py) · [Citation](CITATION.cff)
+
+## Results
+
+For every integer $D\ge 1$, the three universal thresholds for graphs of maximum degree at most $D$ are
+
 $$
-g(D)=g_{\mathrm{se}}(D)=2D+1 \qquad (0\le D\le 3).
+g_{\mathrm{inj}}(D)=g(D)=g_{\mathrm{se}}(D)=2D+1.
 $$
-In particular, both thresholds are seven for subcubic graphs. For every $k\ge 2D+1$ in these degrees, the graph and $k$ determine a partition into full blocks of size $k$ and a possible smaller block. Every $k$-cover admits a DP-coloring injective on each block.
 
-For arbitrary $D\ge 1$, every prescribed partition into blocks of size at most $k$ works when $k\ge 30D$. For a graph of order $n\ge 1$ and maximum degree $\Delta$, taking $k=n$ gives an injection for every $n$-cover if $\Delta\le 3$ and $n>2\Delta$, or if $n\ge 30\Delta$.
+Write $n=(s-1)k+t$ with $1\le t\le k$. For every $n\ge1$ and $k\ge2D+1$, every cover with $k$ distinct names per list and arbitrary partial edge matchings admits a DP-coloring with both quotas.
 
-For $D\ge 4$ and $2D+1\le k\le \binom{D}{2}+3$, we construct a high-girth $D$-regular graph of order divisible by $k$. For every choice of the $k$-set $X$ there is a plain $k$-cover and a balanced exterior coloring that does not extend injectively to $X$.
+- Each name occurs at most $s$ times.
+- At most $t$ names occur $s$ times.
 
-For $k=2$, the component orders of a forest determine whether every cover admits a strongly equitable coloring. Every failure at $k\le 2$ has a plain witness.
+For $n\le k$ the coloring is injective. The injective threshold is defined by requiring this for every order $n=k$ from the threshold onward. The cyclic cover of $K_{D,D}$ at $n=k=2D$ in [Kierstead, Kostochka and Xiang, Example 5](https://arxiv.org/pdf/2605.17783) gives all three lower bounds. For $D=0$ all three thresholds equal one.
+
+The proof bounds a weighted Hodge Laplacian and fills chains that alternate under permutations of slots. Unused slots control the number of names that reach the load cap. A partition into blocks of sizes $k,\ldots,k,t$ with distinct names in each block can be chosen after the coloring. The proof leaves arbitrary prescribed partitions at the sharp threshold and polynomial-time construction as separate questions.
+
+**Extension from a fixed exterior can fail.** For $D\ge4$ and $2D+1\le k\le\binom{D}{2}+3$, there is a finite $D$-regular graph of order divisible by $k$ such that for every $k$-set $X$, some plain $k$-cover and balanced coloring of $G-X$ have no extension injective on $X$. The cover and the exterior coloring may depend on $X$. At $D=4,k=9$, rotating the exterior colors in the displayed example permits a balanced coloring on the same cover.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| [main.pdf](main.pdf) | Manuscript |
-| [main.tex](main.tex) | LaTeX source with references and tables |
-| [verify_sharp_edp.py](verify_sharp_edp.py) | Standalone Python verifier |
+| [main.pdf](main.pdf) | Typeset manuscript |
+| [main.tex](main.tex) | Self-contained LaTeX source with bibliography |
+| [verify.py](verify.py) | Exact finite checks using the Python standard library |
 | [README.md](README.md) | Results and reproduction instructions |
-| [CITATION.cff](CITATION.cff) | Citation and contact details |
+| [CITATION.cff](CITATION.cff) | Citation and correspondence details |
 | [.zenodo.json](.zenodo.json) | Preprint metadata |
 | [LICENSE](LICENSE) | MIT license |
 
 ## Verification
 
-Run these commands from the directory containing the files. The verifier uses Python 3.8 or later and only the standard library. It requires no input files. A successful run ends in `PASS`, and `cmp` exits silently when the outputs agree.
+Run from this directory with Python 3.8 or later. The verifier has no input files or third-party dependencies. The two full runs below should give byte-identical output. The command `cmp` exits silently on agreement.
 
 ```sh
-out=$(mktemp -d)
-OMP_NUM_THREADS=1 python3 -W error -I -B verify_sharp_edp.py > "$out/normal.txt"
-OMP_NUM_THREADS=1 python3 -O -W error -I -B verify_sharp_edp.py > "$out/optimized.txt"
-cmp "$out/normal.txt" "$out/optimized.txt"
-tail -n 1 "$out/normal.txt"
+set -e
+logs=$(mktemp -d)
+python3 -W error -I -B verify.py --mode full > "$logs/full.txt"
+python3 -W error -I -B -O verify.py --mode full > "$logs/optimized.txt"
+cmp "$logs/full.txt" "$logs/optimized.txt"
+tail -n 1 "$logs/full.txt"
+python3 -W error -I -B verify.py --mode quick
+python3 -W error -I -B verify.py --mode adversarial
+python3 -W error -I -B verify.py --mode self-test
 ```
 
-The proof of Lemma 2.1 uses the two tables in Section 3. The verifier generates 57 graphs and 122 list patterns without imposing a palette bound. The 26 exact tests include 7,807 injections and 473,783 recursive visits. `verify_sharp_edp.py` compares the live census against embedded reference tuples matching Tables 1 and 2 of `main.tex`. It does not parse the TeX source.
+| Mode | Named checks |
+| --- | ---: |
+| Full, with or without optimization | 75 |
+| Quick | 32 |
+| Adversarial | 38 |
+| Self-test | 28 |
 
-The remaining tests check examples and intermediate claims in the analytic proofs.
+Each successful run prints a final line beginning with `PASS`. The paper proves the general statements analytically. The finite checks use integers and rational numbers.
 
-- Direct matching enumeration on 237 small boards and 48,172 candidate injections for the lower bounds.
-- Integer coefficient identities, grouping moves, row exchanges, switches with a fixed assignment, and quota boundaries.
-- All 915 component-order partitions through order 16, including the empty partition, with 19,851 vectors of load differences in absolute value. The binary selection rule is tested on 91,410 ordered instances on three names through order five.
-- All 129 nonisomorphic nine-vertex forests of maximum degree at most four. The verifier constructs the residual lists and internal matchings and checks nonextension by an independent assignment search.
-- Negative controls for invalid matchings, erroneous quotas, altered table entries, and failures of the component inequalities.
+- **NC-01–15** check coloring examples, obstructions, partial matchings, and loads. NC-12 isolates the full-name quota using a DP-legal assignment with loads $2,2$ and checks a positive witness with loads $1,1,2$.
+- **NC-16–49** test token graph forms, star inequalities, and arithmetic at selected endpoint parameters.
+- **NC-50–69** check boundary operations, homology dimensions, slot counts, and signed averages. NC-52 tests a weaker diagonal bound with rational copy weights. NC-56 compares face sets after one forbidden pair is relaxed. NC-64 samples top-degree monomials.
+- **NC-70–74** include three complete one-group chain fillings (NC-70–72), a bound for incomplete tail groups, and an exterior product sign check. Split groups are tested separately on counts and unused-slot complexes.
+- **NC-75** runs in every mode. It tests the nine-row tree of Section 8, its crossing constraints, and the rotation by one on the same cover. It stores the boundary vertices and completes their last nine-name period. Each additional exterior period adds one of every name with no further nonempty matching. The program generates all 129 nonisomorphic nine-vertex forests of maximum degree at most four. The nested lists rule out 114 types. Internal matchings rule out the other 15. It also checks the surplus identity on representative forests for $D=4,5,6$.
 
 ## Build
 
-The bibliography is included in the source. Run Tectonic from the same directory.
+The bibliography is included in the source. Run Tectonic in this directory.
 
 ```sh
 tectonic main.tex
@@ -59,6 +77,6 @@ tectonic main.tex
 
 ## Citation and license
 
-Peiwei Wu and Qian Peng. *Sharp Equitable DP-Coloring Thresholds*. Preprint, December 12, 2026. [Citation metadata](CITATION.cff).
+Peiwei Wu and Qian Peng. *Sharp Equitable DP-Coloring Thresholds*. Preprint, December 13, 2026. [Citation metadata](CITATION.cff).
 
 Copyright (c) 2026 Peiwei Wu and Qian Peng. Released under the [MIT License](LICENSE).

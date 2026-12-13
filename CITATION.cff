@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the manuscript using the preferred citation below."
 type: software
 title: "Sharp Equitable DP-Coloring Thresholds"
-version: "1.0.0"
-date-released: 2026-12-12
+version: "2.0.0"
+date-released: 2026-12-13
 repository-code: "https://github.com/zxcipo753/sharp-equitable-dp-coloring-thresholds"
 license: MIT
 authors:
@@ -24,7 +24,8 @@ keywords:
   - correspondence coloring
   - equitable coloring
   - strongly equitable coloring
-  - subcubic graphs
+  - injective DP-coloring
+  - token graphs
   - "05C15"
 preferred-citation:
   type: unpublished
@@ -39,7 +40,7 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   month: 12
-  date-released: 2026-12-12
+  date-released: 2026-12-13
   filename: "main.pdf"
-  version: "1.0.0"
+  version: "2.0.0"
   license: MIT
