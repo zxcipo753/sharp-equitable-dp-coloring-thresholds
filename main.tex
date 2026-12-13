@@ -39,7 +39,7 @@
 
 \title{\bfseries Sharp Equitable DP-Coloring Thresholds}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 13, 2026}
+\date{December 14, 2026}
 
 \begin{document}
 \maketitle
@@ -1295,8 +1295,31 @@ In 114 cases the nested lists alone prevent an injection. In the
 remaining 15 the program checks that the internal matchings eliminate
 all injections.
 
+\paragraph{Lean~4 formalization.}
+Theorem~\ref{thm:main} (including its injective specialization for
+\(n\le k\)), Corollary~\ref{cor:sharp} (together with the \(K_{D,D}\)
+and \(K_{D+1}\) lower-bound obstructions), Corollary~\ref{cor:blocks},
+and the structural vanishing theorems of
+Sections~\ref{sec:forms}--\ref{sec:alt} have been formally verified in
+Lean~4.35.0 with Mathlib in the accompanying \nolinkurl{lean/} package
+(\texttt{EquitableDPAllD}: 40 source files, 7{,}182 lines, zero
+\texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero
+\texttt{native\_decide}). All 63 explicitly audited targets---comprising
+the nine exported theorems, six definitional (\texttt{rfl}) native
+Mathlib specification gates equating the six main statements directly to
+expanded \texttt{SimpleGraph} and \texttt{Finset} definitions, 47
+structural and auxiliary results, and the conjunction
+\nolinkurl{EquitableDPAllD.Audit.verified_bundle}---depend solely on the
+three standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. The package builds cleanly under
+\texttt{lake {-}{-}wfail build} (zero warnings), and its exported proof
+stream (31{,}405 declarations, including 21{,}880 theorems) is replayed
+with zero errors by \texttt{leanchecker {-}{-}from-export},
+\texttt{leanchecker-paranoid {-}{-}from-export}, and the independent
+Rust typechecker \texttt{nanoda\_bin}.
+
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{9}
 \raggedright

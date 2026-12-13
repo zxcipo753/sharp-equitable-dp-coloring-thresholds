@@ -1,0 +1,648 @@
+{
+  "archive_sha256": "174ce78b35dbba8e0a54e0a5c9a079af586b320e7788ac7753d8d86016a214ea",
+  "axioms": {
+    "EquitableDPAllD.Alternating.group_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Alternating.idempotent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Audit.spec_gate_exact_thresholds_2D_plus_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Audit.spec_gate_injective_dp_coloring_2D_plus_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Audit.spec_gate_lower_bound_kd1_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Audit.spec_gate_lower_bound_kdd_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Audit.spec_gate_post_coloring_block_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Audit.spec_gate_strongly_equitable_dp_coloring_2D_plus_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Audit.verified_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Chain.hodge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Chain.laplacian_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Chain.lift_filling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.block_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.copied_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.copies_of_token_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.copy_weight_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.endpoint_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.face_link_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.harmonic_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.link_vanishing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.list_above_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.odd_front": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.odd_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.vanishing_of_token_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Choices.weighted_copies_of_token_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Endpoint.endpoint_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Endpoint.group_counts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Filling.Diagram.fundamental_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Hodge.endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Hodge.uniform_lists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.Family.transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.harmonic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.intertwine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.join_fill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.normalize_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.odd_representative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.project_cycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.relax_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.weighted_complex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Oriented.weighted_exact_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Slots.Data.balanced_fill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Slots.Data.class_vanishing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Slots.Data.color_of_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Slots.Data.fill_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Slots.Data.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Slots.Data.slice_swaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Slots.Data.vanishing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Slots.strong_of_alternating": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Token.Q_pad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Token.inherit_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Token.local_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.Token.spectral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.alternating_homology_vanishing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.exact_thresholds_2D_plus_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.injective_dp_coloring_2D_plus_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.injective_of_strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.link_homology_vanishing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.lower_bound_kd1_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.lower_bound_kdd_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.post_coloring_block_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.strongly_equitable_dp_coloring_2D_plus_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.thresholds_of_strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EquitableDPAllD.token_laplacian_vanishing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 7.15,
+    "warnings": 0
+  },
+  "elapsed_seconds": 216.89,
+  "explicit_audit_targets": [
+    "EquitableDPAllD.Alternating.group_endpoint",
+    "EquitableDPAllD.Alternating.idempotent",
+    "EquitableDPAllD.Audit.spec_gate_exact_thresholds_2D_plus_1",
+    "EquitableDPAllD.Audit.spec_gate_injective_dp_coloring_2D_plus_1",
+    "EquitableDPAllD.Audit.spec_gate_lower_bound_kd1_obstruction",
+    "EquitableDPAllD.Audit.spec_gate_lower_bound_kdd_obstruction",
+    "EquitableDPAllD.Audit.spec_gate_post_coloring_block_partition",
+    "EquitableDPAllD.Audit.spec_gate_strongly_equitable_dp_coloring_2D_plus_1",
+    "EquitableDPAllD.Audit.verified_bundle",
+    "EquitableDPAllD.Chain.hodge",
+    "EquitableDPAllD.Chain.laplacian_form",
+    "EquitableDPAllD.Chain.lift_filling",
+    "EquitableDPAllD.Choices.block_bound",
+    "EquitableDPAllD.Choices.copied_pool",
+    "EquitableDPAllD.Choices.copies_of_token_test",
+    "EquitableDPAllD.Choices.copy_weight_sq",
+    "EquitableDPAllD.Choices.endpoint_pool",
+    "EquitableDPAllD.Choices.face_link_pool",
+    "EquitableDPAllD.Choices.harmonic_row",
+    "EquitableDPAllD.Choices.link_vanishing",
+    "EquitableDPAllD.Choices.list_above_degree",
+    "EquitableDPAllD.Choices.odd_front",
+    "EquitableDPAllD.Choices.odd_pool",
+    "EquitableDPAllD.Choices.vanishing_of_token_test",
+    "EquitableDPAllD.Choices.weighted_copies_of_token_test",
+    "EquitableDPAllD.Endpoint.endpoint_cases",
+    "EquitableDPAllD.Endpoint.group_counts",
+    "EquitableDPAllD.Filling.Diagram.fundamental_chain",
+    "EquitableDPAllD.Hodge.endpoint",
+    "EquitableDPAllD.Hodge.uniform_lists",
+    "EquitableDPAllD.Oriented.Family.transversal",
+    "EquitableDPAllD.Oriented.harmonic",
+    "EquitableDPAllD.Oriented.intertwine",
+    "EquitableDPAllD.Oriented.join_fill",
+    "EquitableDPAllD.Oriented.normalize_one",
+    "EquitableDPAllD.Oriented.odd_representative",
+    "EquitableDPAllD.Oriented.project_cycle",
+    "EquitableDPAllD.Oriented.relax_pair",
+    "EquitableDPAllD.Oriented.weighted_complex",
+    "EquitableDPAllD.Oriented.weighted_exact_iff",
+    "EquitableDPAllD.Slots.Data.balanced_fill",
+    "EquitableDPAllD.Slots.Data.class_vanishing",
+    "EquitableDPAllD.Slots.Data.color_of_transversal",
+    "EquitableDPAllD.Slots.Data.fill_real",
+    "EquitableDPAllD.Slots.Data.join",
+    "EquitableDPAllD.Slots.Data.slice_swaps",
+    "EquitableDPAllD.Slots.Data.vanishing",
+    "EquitableDPAllD.Slots.strong_of_alternating",
+    "EquitableDPAllD.Token.Q_pad",
+    "EquitableDPAllD.Token.inherit_test",
+    "EquitableDPAllD.Token.local_bound",
+    "EquitableDPAllD.Token.spectral",
+    "EquitableDPAllD.alternating_homology_vanishing",
+    "EquitableDPAllD.exact_thresholds_2D_plus_1",
+    "EquitableDPAllD.injective_dp_coloring_2D_plus_1",
+    "EquitableDPAllD.injective_of_strong",
+    "EquitableDPAllD.link_homology_vanishing",
+    "EquitableDPAllD.lower_bound_kd1_obstruction",
+    "EquitableDPAllD.lower_bound_kdd_obstruction",
+    "EquitableDPAllD.post_coloring_block_partition",
+    "EquitableDPAllD.strongly_equitable_dp_coloring_2D_plus_1",
+    "EquitableDPAllD.thresholds_of_strong",
+    "EquitableDPAllD.token_laplacian_vanishing"
+  ],
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 188724159,
+    "decl_counts": {
+      "axiom": 3,
+      "ctors": 867,
+      "def": 7066,
+      "opaque": 21,
+      "quot": 4,
+      "recs": 783,
+      "thm": 21880,
+      "types": 781
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "lines": 3528603,
+    "seconds": 37.05,
+    "sha256": "28707cb37c0cea52857f80ecbb68e804ec7994fa82778c35254010e11db689a4",
+    "targets": [
+      "EquitableDPAllD.Alternating.group_endpoint",
+      "EquitableDPAllD.Alternating.idempotent",
+      "EquitableDPAllD.Audit.spec_gate_exact_thresholds_2D_plus_1",
+      "EquitableDPAllD.Audit.spec_gate_injective_dp_coloring_2D_plus_1",
+      "EquitableDPAllD.Audit.spec_gate_lower_bound_kd1_obstruction",
+      "EquitableDPAllD.Audit.spec_gate_lower_bound_kdd_obstruction",
+      "EquitableDPAllD.Audit.spec_gate_post_coloring_block_partition",
+      "EquitableDPAllD.Audit.spec_gate_strongly_equitable_dp_coloring_2D_plus_1",
+      "EquitableDPAllD.Audit.verified_bundle",
+      "EquitableDPAllD.Chain.hodge",
+      "EquitableDPAllD.Chain.laplacian_form",
+      "EquitableDPAllD.Chain.lift_filling",
+      "EquitableDPAllD.Choices.block_bound",
+      "EquitableDPAllD.Choices.copied_pool",
+      "EquitableDPAllD.Choices.copies_of_token_test",
+      "EquitableDPAllD.Choices.copy_weight_sq",
+      "EquitableDPAllD.Choices.endpoint_pool",
+      "EquitableDPAllD.Choices.face_link_pool",
+      "EquitableDPAllD.Choices.harmonic_row",
+      "EquitableDPAllD.Choices.link_vanishing",
+      "EquitableDPAllD.Choices.list_above_degree",
+      "EquitableDPAllD.Choices.odd_front",
+      "EquitableDPAllD.Choices.odd_pool",
+      "EquitableDPAllD.Choices.vanishing_of_token_test",
+      "EquitableDPAllD.Choices.weighted_copies_of_token_test",
+      "EquitableDPAllD.Endpoint.endpoint_cases",
+      "EquitableDPAllD.Endpoint.group_counts",
+      "EquitableDPAllD.Filling.Diagram.fundamental_chain",
+      "EquitableDPAllD.Hodge.endpoint",
+      "EquitableDPAllD.Hodge.uniform_lists",
+      "EquitableDPAllD.Oriented.Family.transversal",
+      "EquitableDPAllD.Oriented.harmonic",
+      "EquitableDPAllD.Oriented.intertwine",
+      "EquitableDPAllD.Oriented.join_fill",
+      "EquitableDPAllD.Oriented.normalize_one",
+      "EquitableDPAllD.Oriented.odd_representative",
+      "EquitableDPAllD.Oriented.project_cycle",
+      "EquitableDPAllD.Oriented.relax_pair",
+      "EquitableDPAllD.Oriented.weighted_complex",
+      "EquitableDPAllD.Oriented.weighted_exact_iff",
+      "EquitableDPAllD.Slots.Data.balanced_fill",
+      "EquitableDPAllD.Slots.Data.class_vanishing",
+      "EquitableDPAllD.Slots.Data.color_of_transversal",
+      "EquitableDPAllD.Slots.Data.fill_real",
+      "EquitableDPAllD.Slots.Data.join",
+      "EquitableDPAllD.Slots.Data.slice_swaps",
+      "EquitableDPAllD.Slots.Data.vanishing",
+      "EquitableDPAllD.Slots.strong_of_alternating",
+      "EquitableDPAllD.Token.Q_pad",
+      "EquitableDPAllD.Token.inherit_test",
+      "EquitableDPAllD.Token.local_bound",
+      "EquitableDPAllD.Token.spectral",
+      "EquitableDPAllD.alternating_homology_vanishing",
+      "EquitableDPAllD.exact_thresholds_2D_plus_1",
+      "EquitableDPAllD.injective_dp_coloring_2D_plus_1",
+      "EquitableDPAllD.injective_of_strong",
+      "EquitableDPAllD.link_homology_vanishing",
+      "EquitableDPAllD.lower_bound_kd1_obstruction",
+      "EquitableDPAllD.lower_bound_kdd_obstruction",
+      "EquitableDPAllD.post_coloring_block_partition",
+      "EquitableDPAllD.strongly_equitable_dp_coloring_2D_plus_1",
+      "EquitableDPAllD.thresholds_of_strong",
+      "EquitableDPAllD.token_laplacian_vanishing"
+    ],
+    "total_exported_decls": 31405
+  },
+  "exports": [
+    "strongly_equitable_dp_coloring_2D_plus_1",
+    "injective_dp_coloring_2D_plus_1",
+    "lower_bound_kdd_obstruction",
+    "lower_bound_kd1_obstruction",
+    "exact_thresholds_2D_plus_1",
+    "post_coloring_block_partition",
+    "token_laplacian_vanishing",
+    "link_homology_vanishing",
+    "alternating_homology_vanishing"
+  ],
+  "file_count": 40,
+  "forbidden_constructs": 0,
+  "leanchecker-paranoid_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 67.31
+  },
+  "leanchecker_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 50.54
+  },
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "nanoda_bin": {
+    "declarations": 31405,
+    "errors": 0,
+    "exit_code": 0,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 31405 declarations with no errors",
+    "seconds": 10.42,
+    "threads": 4
+  },
+  "native_gate_sources": 6,
+  "per_file_lines": {
+    "EquitableDPAllD.lean": 5,
+    "EquitableDPAllD/AlternatingVanishing.lean": 130,
+    "EquitableDPAllD/Audit.lean": 232,
+    "EquitableDPAllD/Blocks.lean": 215,
+    "EquitableDPAllD/ChainAlgebra.lean": 76,
+    "EquitableDPAllD/ChainFilling.lean": 388,
+    "EquitableDPAllD/ClassVanishing.lean": 151,
+    "EquitableDPAllD/Cone.lean": 277,
+    "EquitableDPAllD/Contractions.lean": 90,
+    "EquitableDPAllD/Copies.lean": 198,
+    "EquitableDPAllD/CopyTest.lean": 104,
+    "EquitableDPAllD/Energy.lean": 168,
+    "EquitableDPAllD/ExchangeBlocks.lean": 189,
+    "EquitableDPAllD/FixedRows.lean": 211,
+    "EquitableDPAllD/GroupCounts.lean": 160,
+    "EquitableDPAllD/Harmonic.lean": 163,
+    "EquitableDPAllD/HodgeBounds.lean": 130,
+    "EquitableDPAllD/IncidenceBound.lean": 177,
+    "EquitableDPAllD/LinkVanishing.lean": 298,
+    "EquitableDPAllD/ListAboveDegree.lean": 309,
+    "EquitableDPAllD/Main.lean": 73,
+    "EquitableDPAllD/MeanSlots.lean": 148,
+    "EquitableDPAllD/ObstructionsAndBlocks.lean": 156,
+    "EquitableDPAllD/OddPool.lean": 102,
+    "EquitableDPAllD/OrientedChains.lean": 270,
+    "EquitableDPAllD/Residual.lean": 111,
+    "EquitableDPAllD/Restriction.lean": 186,
+    "EquitableDPAllD/SlotComplex.lean": 335,
+    "EquitableDPAllD/SlotCounts.lean": 170,
+    "EquitableDPAllD/SlotFaces.lean": 193,
+    "EquitableDPAllD/SlotJoin.lean": 144,
+    "EquitableDPAllD/SlotSwaps.lean": 114,
+    "EquitableDPAllD/SlotVanishing.lean": 192,
+    "EquitableDPAllD/SpecGates.lean": 97,
+    "EquitableDPAllD/TokenEdges.lean": 116,
+    "EquitableDPAllD/TokenLaplacian.lean": 299,
+    "EquitableDPAllD/TopSlices.lean": 259,
+    "EquitableDPAllD/TwinHomology.lean": 179,
+    "EquitableDPAllD/Vacancies.lean": 207,
+    "EquitableDPAllD/Weighted.lean": 160
+  },
+  "reachable_modules": [
+    "EquitableDPAllD",
+    "EquitableDPAllD.AlternatingVanishing",
+    "EquitableDPAllD.Audit",
+    "EquitableDPAllD.Blocks",
+    "EquitableDPAllD.ChainAlgebra",
+    "EquitableDPAllD.ChainFilling",
+    "EquitableDPAllD.ClassVanishing",
+    "EquitableDPAllD.Cone",
+    "EquitableDPAllD.Contractions",
+    "EquitableDPAllD.Copies",
+    "EquitableDPAllD.CopyTest",
+    "EquitableDPAllD.Energy",
+    "EquitableDPAllD.ExchangeBlocks",
+    "EquitableDPAllD.FixedRows",
+    "EquitableDPAllD.GroupCounts",
+    "EquitableDPAllD.Harmonic",
+    "EquitableDPAllD.HodgeBounds",
+    "EquitableDPAllD.IncidenceBound",
+    "EquitableDPAllD.LinkVanishing",
+    "EquitableDPAllD.ListAboveDegree",
+    "EquitableDPAllD.Main",
+    "EquitableDPAllD.MeanSlots",
+    "EquitableDPAllD.ObstructionsAndBlocks",
+    "EquitableDPAllD.OddPool",
+    "EquitableDPAllD.OrientedChains",
+    "EquitableDPAllD.Residual",
+    "EquitableDPAllD.Restriction",
+    "EquitableDPAllD.SlotComplex",
+    "EquitableDPAllD.SlotCounts",
+    "EquitableDPAllD.SlotFaces",
+    "EquitableDPAllD.SlotJoin",
+    "EquitableDPAllD.SlotSwaps",
+    "EquitableDPAllD.SlotVanishing",
+    "EquitableDPAllD.SpecGates",
+    "EquitableDPAllD.TokenEdges",
+    "EquitableDPAllD.TokenLaplacian",
+    "EquitableDPAllD.TopSlices",
+    "EquitableDPAllD.TwinHomology",
+    "EquitableDPAllD.Vacancies",
+    "EquitableDPAllD.Weighted"
+  ],
+  "source_sha256": {
+    "EquitableDPAllD.lean": "980aba4ebddf1fdf8c7b3488e99d30e4fbad4a2acb252e09c96ff52f11a2edce",
+    "EquitableDPAllD/AlternatingVanishing.lean": "64649c90e9fad814db3db0e8448f27b816ac175cc7ecf856ca2c1fc712ac274a",
+    "EquitableDPAllD/Audit.lean": "87bd0fabd4ec9daf3a7fa4b067c76bd2705996f3e4b33ee162ffdf05925f4336",
+    "EquitableDPAllD/Blocks.lean": "330b20ffe89f621a398e379e44de12d5324825add6a4e9a67781f917e8b8c0a8",
+    "EquitableDPAllD/ChainAlgebra.lean": "0f3429c988551d0dc729d3864fbb8a9b669d2bb0a87ba75969cbde1b6d3a5dbb",
+    "EquitableDPAllD/ChainFilling.lean": "e612b34285b044c28657cad50c17e0eed4ad2bbb06ca5c113377f7b48fa572ea",
+    "EquitableDPAllD/ClassVanishing.lean": "177167d94e8afcb20aa8d1c9561980538124bed618d937d29b55fd8b79f04fab",
+    "EquitableDPAllD/Cone.lean": "22f4a4a5c4ee5a62a5b1a7ac7b5f0a53cd3153b683f26a198a26f2ed2ee58f2c",
+    "EquitableDPAllD/Contractions.lean": "26a13713b5472d8afb64562873939336f651a9866fc5f84d70255ff6076f2f68",
+    "EquitableDPAllD/Copies.lean": "dc8897d92c35ffd92807be4016feecb18a8e0165bba52fb8d43435b0820356a9",
+    "EquitableDPAllD/CopyTest.lean": "42c21be5161e61a3a78d6df64036d25c10358273f23761b9588e2e1fb7df47ad",
+    "EquitableDPAllD/Energy.lean": "1173c3879066a4a4689c0e9a2a7975b12fe870879596ad1bc80a869836891be5",
+    "EquitableDPAllD/ExchangeBlocks.lean": "a8abd4d16819d80c2afccd84cb3129fb942375185b847bf68b2176bb97e4593a",
+    "EquitableDPAllD/FixedRows.lean": "fb71d166e007cfa8faf77ce709cfb0893b7505f6c0fb1624c61e88067a0c6300",
+    "EquitableDPAllD/GroupCounts.lean": "3b99763b234fd3b58580aeb6639474d1e87eb90338602e8f68dca9b90cf455a2",
+    "EquitableDPAllD/Harmonic.lean": "b62053713e2e798f96340a41f6503cf6c583ac3d79d75ca5db19ecb1d81db9cf",
+    "EquitableDPAllD/HodgeBounds.lean": "42b6c042fc64fb1ac8ffe76a377e7bf1ca48da9db119c4c90d0da7677f69b955",
+    "EquitableDPAllD/IncidenceBound.lean": "6a4c59679f6b6f81e063f52b3a062194127e35d13168be31566e5f350d2c66d8",
+    "EquitableDPAllD/LinkVanishing.lean": "ac18540aeebacce80125de87bfb1bb351a5ae1f00bc6ea8ede0d1a04f3732044",
+    "EquitableDPAllD/ListAboveDegree.lean": "6f731e2be71e725ddfb3ff37170d1011ad91454c28003edfe7199d9c35ffcff4",
+    "EquitableDPAllD/Main.lean": "6934615e2af6b37f0b3eacf7a77124deddfcc4466136b20d1d65a88399fed59d",
+    "EquitableDPAllD/MeanSlots.lean": "0aafa1fdadf80e09f33593125a59b10b8a009166fd775ab0ff43848fc3923790",
+    "EquitableDPAllD/ObstructionsAndBlocks.lean": "c4630a0bfb60361bb43791209ee9b6f6906cef3bddc26a0d327c14a5234f7d17",
+    "EquitableDPAllD/OddPool.lean": "6d76796ba5f8a69a0111ecc445194aa71d2c045db10b93237404244a89f08951",
+    "EquitableDPAllD/OrientedChains.lean": "9ee85a6ffc143aad32449a2919e3e7428168307c46a4bad0a654bebdbcbb28ce",
+    "EquitableDPAllD/Residual.lean": "74b9304f91ffce485e2d3481116823c257448a5f065fa3a3eda02952ba2029f8",
+    "EquitableDPAllD/Restriction.lean": "5c306a7d6d60e334813a411620ddb66d5ecf050ae39c6ac4f14078be9a4afb24",
+    "EquitableDPAllD/SlotComplex.lean": "f440b29977017ebff748b0e048d494efea53b738156eceb04dfbac747e663998",
+    "EquitableDPAllD/SlotCounts.lean": "c91033c1562acccfe04735b6561dae17f35c9fbff657a3ac3d37774c07257149",
+    "EquitableDPAllD/SlotFaces.lean": "064c09ba6c984d08f10fae920c44bc289c21ba7a3a20adf3fe4192b57a02420d",
+    "EquitableDPAllD/SlotJoin.lean": "90f336643e0fe1f93e6ed03fde7db908a9f7ef2ef9498e58a2d557d9750cc130",
+    "EquitableDPAllD/SlotSwaps.lean": "f71d601d08cac6c900ae15d30f0490af0067cb3cd01e499cb38a6a840afb5eed",
+    "EquitableDPAllD/SlotVanishing.lean": "4eadcf1710188e42c9141a20f17c0632edccd6d985023280833e2739cff2f7ee",
+    "EquitableDPAllD/SpecGates.lean": "f7e23e1929a858e0d3353e1a4e9fbcdb64eb0ba1017329cef2b7a61f34feaae6",
+    "EquitableDPAllD/TokenEdges.lean": "45226dd416f8695e0bd3fd8edd57cdb801bdca7c87840a8fe5ee357c6549db0b",
+    "EquitableDPAllD/TokenLaplacian.lean": "4e395b11b1f039b56cb1063b1e3e43cfb6cf209cc2cd120fb38d70ff1cd64557",
+    "EquitableDPAllD/TopSlices.lean": "dacad033a9ae290c953d8b82f713313f4fd5098fb69cff7f8dc44063dd54497a",
+    "EquitableDPAllD/TwinHomology.lean": "c5e18dadf9147598a37089ba2a4db1545e6a589b9962f0e0e6a9f1773fc4fc7d",
+    "EquitableDPAllD/Vacancies.lean": "a1ba34a00cc0ebede23d199d5299230779f55af29ccece5d9404649bef079a4e",
+    "EquitableDPAllD/Weighted.lean": "3ad0a0e01461e0ca60cd27ef128b40ffdd86bfa46d4d18d9ae76182c30d0b7e1"
+  },
+  "static_targets": 63,
+  "total_lines": 7182
+}

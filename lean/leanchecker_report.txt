@@ -1,0 +1,6 @@
+EquitableDPAllD leanchecker --from-export
+Lean v4.35.0
+Export SHA-256: 28707cb37c0cea52857f80ecbb68e804ec7994fa82778c35254010e11db689a4
+Exit code: 0
+Seconds: 50.54
+Lean default kernel accepts the solution

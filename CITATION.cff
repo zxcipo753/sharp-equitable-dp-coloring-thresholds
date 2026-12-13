@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the manuscript using the preferred citation below."
 type: software
 title: "Sharp Equitable DP-Coloring Thresholds"
-version: "2.0.0"
-date-released: 2026-12-13
+version: "2.1.0"
+date-released: 2026-12-14
 repository-code: "https://github.com/zxcipo753/sharp-equitable-dp-coloring-thresholds"
 license: MIT
 authors:
@@ -40,7 +40,7 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   month: 12
-  date-released: 2026-12-13
+  date-released: 2026-12-14
   filename: "main.pdf"
-  version: "2.0.0"
+  version: "2.1.0"
   license: MIT
